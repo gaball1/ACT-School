@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { Link } from "react-router-dom";
 import { createElement, useRef } from "react";
 import { motion, useInView } from "framer-motion";

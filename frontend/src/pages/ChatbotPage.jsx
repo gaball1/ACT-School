@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
@@ -50,6 +51,9 @@ export default function ChatbotPage() {
   const canCreate = role === "teacher" || role === "admin";
 
   useEffect(() => {
+    // This reset is intentional: it initializes the chat with a welcome message
+    // when the assistant mode changes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMessages([buildWelcome(visibleRole)]);
   }, [visibleRole]);
 

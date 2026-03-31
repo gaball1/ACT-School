@@ -27,7 +27,15 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const status = error.response?.status;
+    const requestUrl = String(error.config?.url || "");
+    const isAuthAttempt =
+      requestUrl.includes("/auth/login") || requestUrl.includes("/auth/register");
+    const hasToken = !!localStorage.getItem("token");
+
+    // For failed login/register we should NOT hard-redirect.
+    // Let the page show the backend validation message.
+    if (status === 401 && hasToken && !isAuthAttempt) {
       localStorage.removeItem("token");
       window.location.href = "/login";
     }

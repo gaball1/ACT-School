@@ -14,6 +14,7 @@ import ProfilePage from "./pages/ProfilePage";
 import ChatbotPage from "./pages/ChatbotPage";
 import ProtectedRoute from "./components/Layout/ProtectedRoute";
 import { PageSkeleton } from "./components/UI/Skeleton";
+import ErrorBoundary from "./components/UI/ErrorBoundary";
 
 function App() {
   const { loading, isAuthenticated } = useAuth();
@@ -58,59 +59,61 @@ function App() {
           },
         }}
       />
-      <AnimatePresence mode="wait">
-        <Motion.div
-          key={location.pathname}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.2 }}
-        >
-          <Routes location={location}>
-            <Route
-              path="/"
-              element={
-                isAuthenticated ? (
-                  <Navigate to="/dashboard" replace />
-                ) : (
-                  <LandingPage />
-                )
-              }
-            />
-            <Route
-              path="/login"
-              element={
-                isAuthenticated ? (
-                  <Navigate to="/dashboard" replace />
-                ) : (
-                  <LoginPage />
-                )
-              }
-            />
-            <Route
-              path="/signup"
-              element={
-                isAuthenticated ? (
-                  <Navigate to="/dashboard" replace />
-                ) : (
-                  <SignupPage />
-                )
-              }
-            />
+      <ErrorBoundary key={location.pathname} fallback={<PageSkeleton />}>
+        <AnimatePresence mode="wait">
+          <Motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Routes location={location}>
+              <Route
+                path="/"
+                element={
+                  isAuthenticated ? (
+                    <Navigate to="/dashboard" replace />
+                  ) : (
+                    <LandingPage />
+                  )
+                }
+              />
+              <Route
+                path="/login"
+                element={
+                  isAuthenticated ? (
+                    <Navigate to="/dashboard" replace />
+                  ) : (
+                    <LoginPage />
+                  )
+                }
+              />
+              <Route
+                path="/signup"
+                element={
+                  isAuthenticated ? (
+                    <Navigate to="/dashboard" replace />
+                  ) : (
+                    <SignupPage />
+                  )
+                }
+              />
 
-            <Route element={<ProtectedRoute />}>
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/activities" element={<ActivitiesPage />} />
-              <Route path="/chatbot" element={<ChatbotPage />} />
-              <Route path="/users" element={<UsersPage />} />
-              <Route path="/attendance" element={<AttendancePage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-            </Route>
+              <Route element={<ProtectedRoute />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/activities" element={<ActivitiesPage />} />
+                <Route path="/chatbot" element={<ChatbotPage />} />
+                <Route path="/users" element={<UsersPage />} />
+                <Route path="/attendance" element={<AttendancePage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+              </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Motion.div>
-      </AnimatePresence>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Motion.div>
+        </AnimatePresence>
+      </ErrorBoundary>
     </>
   );
 }
