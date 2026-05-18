@@ -37,7 +37,78 @@ Integrated Gemini AI assistant that helps users interact with the system natural
 - Suggests activity ideas based on current trends
 - Creates activities directly from chat conversations
 - Provides insights about student participation
+## 📸 Screenshots
 
+###  Landing & Authentication
+
+| Screenshot | Preview |
+|------------|---------|
+| Landing Page 1 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/landing-page.jpg" width="800"> |
+| Landing Page 2 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/landing-page2.jpg" width="800"> |
+| Landing Page 3 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/landing-page3.jpg" width="800"> |
+| Landing Page 4 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/landing-page4.jpg" width="800"> |
+| Landing Page 5 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/laning-page1.jpg" width="800"> |
+| Signup Page | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/signup.jpg" width="800"> |
+| Login Page | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/login.jpg" width="800"> |
+
+###  Admin Dashboard
+
+| Screenshot | Preview |
+|------------|---------|
+| Admin Dashboard | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/Admin-Dashboard.jpg" width="800"> |
+| Admin Dashboard Analysis | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/Admin-Dashboard-Analysis.jpg" width="800"> |
+| Dashboard View 1 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/dashboard.jpg" width="800"> |
+| Dashboard View 2 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/dashboard1.jpg" width="800"> |
+| Dashboard View 3 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/dashboard2.jpg" width="800"> |
+| Dashboard View 4 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/dashboard3.jpg" width="800"> |
+| Dashboard Analysis | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/Dashboard-analysis.jpg" width="800"> |
+
+###  Teacher Panel
+
+| Screenshot | Preview |
+|------------|---------|
+| Teacher Dashboard | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/teacher%20dashboard.jpg" width="800"> |
+| Teacher Profile | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/Teacher-profile.jpg" width="800"> |
+| Teacher Attendance | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/teacher%20attendance.jpg" width="800"> |
+
+###  Student Panel
+
+| Screenshot | Preview |
+|------------|---------|
+| Student Profile | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/profile-student.jpg" width="800"> |
+| Profile | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/profile.jpg" width="800"> |
+| Requested Activity | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/Requested-activity.jpg" width="800"> |
+
+###  Activities Management
+
+| Screenshot | Preview |
+|------------|---------|
+| Activities 1 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/activites.jpg" width="800"> |
+| Activities 2 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/activites2.jpg" width="800"> |
+| Activities 3 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/Activites%203.jpg" width="800"> |
+
+###  Notifications
+
+| Screenshot | Preview |
+|------------|---------|
+| Notifications | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/notification.jpg" width="800"> |
+| Teacher Notifications | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/notification-t.jpg" width="800"> |
+
+###  AI Assistant
+
+| Screenshot | Preview |
+|------------|---------|
+| AI Assistant | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/Ai%20assistant.jpg" width="800"> |
+| Chatbot 1 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/chatbot.jpg" width="800"> |
+| Chatbot 2 | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/chatbot%202.jpg" width="800"> |
+
+###  Attendance
+
+| Screenshot | Preview |
+|------------|---------|
+| Attendance | <img src="https://raw.githubusercontent.com/gaball1/ACT-School/main/screenshots/attendance.jpg" width="800"> |
+
+---
 ## Tech Stack
 
 ### Backend
@@ -75,7 +146,7 @@ cp .env.example .env
 # Update .env with your MongoDB URI, JWT secret, and Gemini API key
 npm start
 ```
-### 🔐 AUTH API
+###  AUTH API
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        AUTH ENDPOINTS                          │
@@ -111,7 +182,7 @@ npm start
 │                              └──────────────────┘              │
 └─────────────────────────────────────────────────────────────────┘
 ```
-### 👥 USERS API (Admin Only)
+###  USERS API (Admin Only)
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        USERS ENDPOINTS                          │
@@ -146,7 +217,7 @@ npm start
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### 📋 ACTIVITIES API
+###  ACTIVITIES API
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                      ACTIVITIES ENDPOINTS                       │
@@ -204,7 +275,7 @@ npm start
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### 📊 ATTENDANCE API
+###  ATTENDANCE API
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -234,7 +305,7 @@ npm start
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### 🔔 NOTIFICATIONS API
+###  NOTIFICATIONS API
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -259,7 +330,7 @@ npm start
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### 🔒 ROLE ACCESS MATRIX
+###  ROLE ACCESS MATRIX
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -283,7 +354,7 @@ npm start
 └─────────────────────┴───────────────┴───────────────┴───────────────────────┘
 ```
 
-### 📦 REQUEST & RESPONSE FLOW
+###  REQUEST & RESPONSE FLOW
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -309,7 +380,7 @@ npm start
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 🧪 TESTING CREDENTIALS
+###  TESTING CREDENTIALS
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                      TEST ACCOUNTS                              │
@@ -328,7 +399,7 @@ npm start
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### 📡 STATUS CODES
+###  STATUS CODES
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
