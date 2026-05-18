@@ -4,20 +4,39 @@ A full-stack web application for managing school activities, student attendance,
 
 ## Features
 
-### 👨‍🎓 Students
+###  Students
 - Browse and join activities
 - Track attendance and points
 - View personal dashboard
 
-### 👨‍🏫 Teachers
+###  Teachers
 - Create and manage activities
 - Record student attendance
 - Award points to students
 
-### 👨‍💼 Admins
+###  Admins
 - Approve/reject activities
 - Manage users (students, teachers)
 - View system analytics
+
+###  Bilingual Support (Arabic / English)
+- Full RTL support for Arabic language
+- Language toggle button in navbar
+- Persistent language preference (saved in localStorage)
+- All pages and components fully translated
+
+###  AI Chatbot (Gemini)
+Integrated Gemini AI assistant that helps users interact with the system naturally:
+
+**For Students:**
+- Recommends approved activities based on interests
+- Allows joining activities directly from chat
+- Answers questions about activities, points, and attendance
+
+**For Teachers & Admins:**
+- Suggests activity ideas based on current trends
+- Creates activities directly from chat conversations
+- Provides insights about student participation
 
 ## Tech Stack
 
@@ -27,6 +46,7 @@ A full-stack web application for managing school activities, student attendance,
 - MongoDB with Mongoose
 - JWT Authentication
 - RESTful API
+- Google Gemini AI API
 
 ### Frontend
 - React 19
@@ -37,6 +57,7 @@ A full-stack web application for managing school activities, student attendance,
 - React Router DOM
 - Axios
 - React Hot Toast
+- i18next (Internationalization)
 
 ## Installation
 
@@ -44,20 +65,15 @@ A full-stack web application for managing school activities, student attendance,
 - Node.js (v18 or higher)
 - MongoDB (local or Atlas)
 - npm or yarn
+- Google Gemini API key (for AI chatbot)
 
 ### Backend Setup
 ```bash
 cd backend
 npm install
 cp .env.example .env
-# Update .env with your MongoDB URI and JWT secret
+# Update .env with your MongoDB URI, JWT secret, and Gemini API key
 npm start
-```
-### Frontend Setup
-```
-cd frontend
-npm install
-npm run dev
 ```
 ### 🔐 AUTH API
 ```
@@ -329,7 +345,75 @@ npm run dev
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
-
+### Project Structure
+ ```
+ACT-School/
+├── backend/
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── activityController.js
+│   │   ├── userController.js
+│   │   ├── attendanceController.js
+│   │   ├── notificationController.js
+│   │   └── aiController.js
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Activity.js
+│   │   ├── Attendance.js
+│   │   └── Notification.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── activities.js
+│   │   ├── users.js
+│   │   ├── attendance.js
+│   │   ├── notifications.js
+│   │   └── ai.js
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── server.js
+│   └── .env
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Layout/
+│   │   │   │   ├── Navbar.jsx
+│   │   │   │   └── ProtectedRoute.jsx
+│   │   │   ├── UI/
+│   │   │   │   ├── LoadingSpinner.jsx
+│   │   │   │   ├── ErrorMessage.jsx
+│   │   │   │   └── LanguageSwitcher.jsx
+│   │   │   └── Chatbot/
+│   │   │       └── ChatbotMessage.jsx
+│   │   ├── pages/
+│   │   │   ├── LoginPage.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── ActivitiesPage.jsx
+│   │   │   ├── UsersPage.jsx
+│   │   │   ├── AttendancePage.jsx
+│   │   │   └── ChatbotPage.jsx
+│   │   ├── contexts/
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── LanguageContext.jsx
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │   ├── auth.js
+│   │   │   ├── activities.js
+│   │   │   ├── users.js
+│   │   │   ├── attendance.js
+│   │   │   └── ai.js
+│   │   ├── i18n/
+│   │   │   ├── index.js
+│   │   │   └── locales/
+│   │   │       ├── ar.json
+│   │   │       └── en.json
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+└── README.md
+```
 ### AI Chatbot (Gemini)
 
 This project includes an **AI Assistant** at route **`/chatbot`**:
@@ -369,4 +453,3 @@ cd frontend
 npm run dev
 ```
 
-Open the app, sign in, then visit **`/chatbot`**.
